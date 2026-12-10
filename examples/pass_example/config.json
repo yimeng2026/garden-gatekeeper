@@ -1,0 +1,28 @@
+{
+ "seed": 1234,
+ "output_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "conserved_quantities": [
+  {
+   "name": "total_energy",
+   "expected": 100.0,
+   "tolerance": 0.5
+  }
+ ],
+ "results": {
+  "total_energy": 100.2
+ },
+ "residual_sweep": [
+  0.01,
+  0.005,
+  0.002,
+  0.0008
+ ],
+ "residual_threshold": 0.001,
+ "applicability_domain": "温度 25–85 °C、HfO₂ 器件、脉冲宽度 100 ns–10 μs",
+ "failure_conditions": [
+  ">85 °C 外推无效",
+  "形成失败器件不纳入"
+ ],
+ "baseline_reference": "aihwkit 默认 PCM 模型（同口径）",
+ "holdout_ratio": 0.2
+}
