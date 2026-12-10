@@ -1,0 +1,9 @@
+{
+ "output_sha256": "xyz",
+ "results": {},
+ "residual_sweep": [
+  0.001,
+  0.005,
+  0.02
+ ]
+}
