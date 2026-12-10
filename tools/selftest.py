@@ -3,13 +3,19 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
 from gatekeeper.checks import run  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-p = run(json.load(open(os.path.join(HERE, "examples\\pass_example", "config.json"), encoding="utf-8")))
-f = run(json.load(open(os.path.join(HERE, "examples\\fail_example", "config.json"), encoding="utf-8")))
+
+def load(name):
+    p = os.path.join(HERE, "examples", name, "config.json")
+    return json.load(open(p, encoding="utf-8"))
+
+
+p = run(load("pass_example"))
+f = run(load("fail_example"))
 assert p["verdict"] == "通过", p
 assert f["verdict"] == "未通过", f
-print("examples\\pass_example ->", p["verdict"], "| examples\\fail_example ->", f["verdict"])
+print("pass_example ->", p["verdict"], "| fail_example ->", f["verdict"])
 print("selftest OK")
